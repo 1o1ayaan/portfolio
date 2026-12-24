@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Ayan Jan — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#102a56;
+    --ink:#1c1c1c;
+    --line:#cfd6e2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:0}
+  html,body{background:#e9edf3;font-family:'Poppins',Arial,sans-serif;color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+
+  .page{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;margin:0 auto}
+
+  /* ---------- decorations ---------- */
+  .block{position:absolute;left:0;top:0;width:43.5mm;height:46mm;background:var(--navy);z-index:0}
+  .hatch{position:absolute;border-radius:50%;z-index:0;opacity:.95;
+    background:repeating-linear-gradient(45deg,var(--navy) 0 1.1px,transparent 1.1px 4.4px)}
+  .hatch-tr{width:47mm;height:47mm;right:-15mm;top:-15mm}
+  .hatch-bl{width:40mm;height:40mm;left:-15mm;bottom:-15mm}
+  .hatch-br{width:38mm;height:38mm;right:-13mm;bottom:-13mm}
+
+  /* ---------- sidebar ---------- */
+  .side{position:absolute;left:0;top:0;width:72mm;height:297mm;padding:0 8mm 0 12mm;z-index:1}
+  .photo{width:55mm;height:55mm;border-radius:50%;margin:16mm 0 0 0;padding:2.1mm;background:#fff;
+    box-shadow:0 0 0 .55mm var(--navy)}
+  .photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+
+  .side-bar{margin-top:5mm;width:47mm;height:6.1mm;background:var(--navy);color:#fff;display:flex;align-items:center;
+    padding-left:2.2mm;font-weight:600;font-size:9.2pt;letter-spacing:.9px}
+  .about{margin-top:2.5mm;font-size:8.1pt;line-height:1.5;color:#222}
+
+  .contact{list-style:none;margin-top:5mm;display:grid;gap:2.6mm}
+  .contact li{display:flex;align-items:center;gap:2.8mm;font-size:7.7pt;line-height:1.3;color:#1f2937}
+  .c-ic{width:6.6mm;height:6.6mm;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:0 0 auto}
+  .c-ic svg{width:3.4mm;height:3.4mm;fill:#fff}
+
+  .dots{list-style:none;margin-top:2.5mm;display:grid;gap:1.6mm;font-size:8.3pt;font-weight:500;color:#1f2937;padding-left:2mm}
+  .dots li{display:flex;align-items:center;gap:2.4mm}
+  .dots li::before{content:"";width:1.25mm;height:1.25mm;border-radius:50%;background:var(--navy);flex:0 0 auto}
+
+  .expertise{list-style:none;margin-top:2.5mm;display:grid;gap:1.9mm;font-size:8.2pt;font-weight:500;color:#1f2937;padding-left:2mm}
+  .expertise li{display:flex;align-items:center;gap:2.6mm}
+  .expertise svg{width:4.1mm;height:4.1mm;stroke:var(--navy);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+  /* ---------- main column ---------- */
+  .main{position:absolute;left:73mm;right:10mm;top:10mm;z-index:1}
+  .cname{font-family:'Montserrat',sans-serif;font-weight:900;font-size:30pt;line-height:1;letter-spacing:.4px;color:var(--navy);text-transform:uppercase}
+  .role{font-size:12pt;font-weight:400;color:#111827;margin-top:1.3mm;letter-spacing:.2px}
+
+  .sec-bar{margin-top:2.7mm;height:5.6mm;background:var(--navy);color:#fff;display:flex;align-items:center;padding-left:3mm;
+    font-weight:600;font-size:8.9pt;letter-spacing:1px}
+  .sec-body{margin-top:1.9mm}
+
+  .row{display:flex;gap:3mm;align-items:flex-start}
+  .r-ic{width:7.6mm;height:7.6mm;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:0 0 auto;margin-top:.2mm}
+  .r-ic svg{width:4.1mm;height:4.1mm;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .r-body{flex:1;min-width:0}
+
+  /* education */
+  .edu-title{font-weight:700;font-size:9pt;line-height:1.3;color:#0f172a}
+  .edu-line{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;margin-top:.3mm}
+  .edu-degree{font-style:italic;font-size:8.3pt;color:#1f2937}
+  .date{font-size:7.6pt;font-weight:500;color:#1f2937;white-space:nowrap;flex:0 0 auto}
+  .bul{list-style:none;margin-top:.5mm}
+  .bul li{position:relative;padding-left:3mm;font-size:7.8pt;line-height:1.34;color:#1f2937}
+  .bul li::before{content:"";position:absolute;left:.55mm;top:1.5mm;width:1.05mm;height:1.05mm;border-radius:50%;background:#111}
+  .bul li b{font-weight:600;color:#0f172a}
+
+  /* skills */
+  .skill{display:flex;gap:2.8mm;align-items:flex-start}
+  .skill + .skill{margin-top:1.25mm}
+  .skill-ic{width:7mm;height:7mm;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:0 0 auto}
+  .skill-ic svg{width:3.8mm;height:3.8mm;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .skill-txt{font-size:7.9pt;line-height:1.36;color:#1f2937;padding-top:.15mm}
+  .skill-txt b{font-weight:700;color:#0f172a;font-size:8.05pt}
+
+  /* timeline items */
+  .item{display:flex;gap:2.8mm;align-items:flex-start}
+  .item + .item{margin-top:1.5mm;padding-top:1.5mm;border-top:.25mm solid var(--line)}
+  .item-ic{width:7.2mm;height:7.2mm;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:0 0 auto}
+  .item-ic svg{width:3.9mm;height:3.9mm;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .item-head{display:flex;align-items:baseline;gap:2mm;flex-wrap:nowrap}
+  .item-title{font-weight:700;font-size:8.7pt;color:#0f172a;line-height:1.28}
+  .item-tech{font-style:italic;font-size:7.6pt;color:#374151;white-space:nowrap}
+  .item-head .date{margin-left:auto}
+  .item-sub{font-size:7.4pt;color:#374151;font-style:italic;line-height:1.3}
+  .item .bul{margin-top:.3mm}
+  .item .bul li{font-size:7.8pt;line-height:1.33}
+
+  /* certification grid */
+  .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.7mm 4.5mm;margin-top:.6mm}
+  .cert{display:flex;gap:2.2mm;align-items:flex-start}
+  .cert-ic{width:6.2mm;height:6.2mm;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:0 0 auto}
+  .cert-ic svg{width:3.4mm;height:3.4mm;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .cert b{display:block;font-size:7.85pt;font-weight:700;color:#0f172a;line-height:1.28}
+  .cert span{display:block;font-size:7.1pt;color:#374151;line-height:1.35}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="block"></div>
+  <div class="hatch hatch-tr"></div>
+  <div class="hatch hatch-bl"></div>
+  <div class="hatch hatch-br"></div>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="side">
+    <div class="photo"><img src="assets/photo.png" alt="Ayan Jan" /></div>
+
+    <div class="side-bar">ABOUT ME</div>
+    <p class="about">
+      Software Engineering student with a passion for building innovative software solutions. Skilled in multiple
+      programming languages and modern tools, with hands-on experience in developing real-world projects. A quick
+      learner and problem solver, dedicated to continuous growth and excellence.
+    </p>
+
+    <ul class="contact">
+      <li>
+        <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.5 2.9 4.1 5.5 7 7l2.3-2.3c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.4 2.9Z"/></svg></span>
+        <a href="tel:+923331267071">+92 3331267071</a>
+      </li>
+      <li>
+        <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1Zm1.6 2L12 12.4 19.4 7H4.6ZM4 9.1V17h16V9.1l-7.4 5.4c-.4.3-.9.3-1.3 0L4 9.1Z"/></svg></span>
+        <a href="mailto:ayanj1589@gmail.com">ayanj1589@gmail.com</a>
+      </li>
+      <li>
+        <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.5 6.8 11.7 7.1 12 .2.2.5.2.8 0 .3-.3 7.1-6.5 7.1-12A7.5 7.5 0 0 0 12 2Zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z"/></svg></span>
+        Abbottabad, University Road,<br />Abbottabad, Pakistan
+      </li>
+      <li>
+        <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.52.1.71-.23.71-.5v-1.76c-2.9.63-3.51-1.23-3.51-1.23-.47-1.2-1.16-1.52-1.16-1.52-.95-.65.07-.64.07-.64 1.05.08 1.6 1.08 1.6 1.08.93 1.6 2.45 1.14 3.05.87.09-.68.36-1.14.66-1.4-2.32-.27-4.76-1.16-4.76-5.16 0-1.14.41-2.07 1.08-2.8-.11-.27-.47-1.33.1-2.77 0 0 .88-.28 2.88 1.07a9.9 9.9 0 0 1 5.24 0c2-1.35 2.88-1.07 2.88-1.07.57 1.44.21 2.5.1 2.77.67.73 1.08 1.66 1.08 2.8 0 4.01-2.45 4.89-4.78 5.15.37.32.71.96.71 1.93v2.86c0 .28.19.6.72.5A10.5 10.5 0 0 0 12 1.5Z"/></svg></span>
+        <a href="https://github.com/1o1ayaan" target="_blank" rel="noopener">github.com/1o1ayaan</a>
+      </li>
+      <li>
+        <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg></span>
+        <a href="https://www.linkedin.com/in/1o1ayaan" target="_blank" rel="noopener">linkedin.com/in/1o1ayaan</a>
+      </li>
+    </ul>
+
+    <div class="side-bar">LANGUAGES</div>
+    <ul class="dots">
+      <li>English</li>
+      <li>Urdu</li>
+      <li>Pashto</li>
+    </ul>
+
+    <div class="side-bar">EXPERTISE</div>
+    <ul class="expertise">
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.7 10.7c.7.6 1.2 1.3 1.4 2.1h4.6c.2-.8.7-1.5 1.4-2.1A6 6 0 0 0 12 3Z"/></svg>
+        Problem Solving
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Team Collaboration
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        Time Management
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+        Adaptability
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M4 20l1-4 10-10 4 4-10 10-5 1Z"/><path d="m13 7 4 4"/></svg>
+        Attention to Detail
+      </li>
+    </ul>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <h1 class="cname">Ayan Jan</h1>
+    <div class="role">Software Engineer</div>
+
+    <!-- EDUCATION -->
+    <div class="sec-bar">EDUCATION</div>
+    <div class="sec-body">
+      <div class="row">
+        <span class="r-ic"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c3 2.2 9 2.2 12 0v-4.5M22 9v6"/></svg></span>
+        <div class="r-body">
+          <div class="edu-title">COMSATS University Islamabad, Abbottabad Campus</div>
+          <div class="edu-line">
+            <span class="edu-degree">Bachelor of Science in Software Engineering</span>
+            <span class="date">Fall 2024 – Present</span>
+          </div>
+          <ul class="bul"><li>Expected Graduation: 2028</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECHNICAL SKILLS -->
+    <div class="sec-bar">TECHNICAL SKILLS</div>
+    <div class="sec-body">
+      <div class="skill">
+        <span class="skill-ic"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></span>
+        <div class="skill-txt"><b>Programming Languages:</b> Java, C, C++, Python, JavaScript, x86 Assembly</div>
+      </div>
+      <div class="skill">
+        <span class="skill-ic"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 22V12"/></svg></span>
+        <div class="skill-txt"><b>Frameworks &amp; Libraries:</b> JavaFX, Java Swing, OpenCV, EasyOCR, Flask, React, Vite, Tailwind CSS, Zustand</div>
+      </div>
+      <div class="skill">
+        <span class="skill-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span>
+        <div class="skill-txt"><b>Tools &amp; Technologies:</b> Git, GitHub, MySQL, Linux/POSIX, pthreads, libcurl, GNU Readline, IntelliJ IDEA, VS Code, Cursor, Docker Compose</div>
+      </div>
+      <div class="skill">
+        <span class="skill-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10" r="1"/><path d="M8 15c1.2 1.2 2.5 1.8 4 1.8s2.8-.6 4-1.8"/></svg></span>
+        <div class="skill-txt"><b>Design, Media &amp; Productivity:</b> CSS, Filmo, CapCut, Audacity, Google AI Studio, Microsoft Office (Word, Excel, PowerPoint)</div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="sec-bar">PROJECTS</div>
+    <div class="sec-body">
+
+      <div class="item">
+        <span class="item-ic"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5M12 22V12"/></svg></span>
+        <div class="r-body">
+          <div class="item-head">
+            <span class="item-title">SPECTRA – Security Assessment Workspace</span>
+            <span class="item-tech">React, Vite, IndexedDB</span>
+            <span class="date">Dec 2026</span>
+          </div>
+          <ul class="bul">
+            <li>Built a browser-only workspace to organise security assessments and keep all data local with IndexedDB.</li>
+            <li>Added review comparison, a findings Kanban board, duplicate checks, backups and PDF report export.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-ic"><svg viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></svg></span>
+        <div class="r-body">
+          <div class="item-head">
+            <span class="item-title">AI Integrated Synapse Shell</span>
+            <span class="item-tech">C++, POSIX</span>
+            <span class="date">Jun 2026 – Aug 2026</span>
+          </div>
+          <ul class="bul">
+            <li>Developed a POSIX-compliant Linux shell with fork()/execvp(), Readline history and background jobs.</li>
+            <li>Integrated Google Gemini through an <b>ask</b> command on a background thread, so the prompt stays free.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg></span>
+        <div class="r-body">
+          <div class="item-head">
+            <span class="item-title">Online Quiz Scanner (OMR)</span>
+            <span class="item-tech">Python, OpenCV, EasyOCR</span>
+            <span class="date">May 2026 – Jun 2026</span>
+          </div>
+          <ul class="bul">
+            <li>Built an OMR system that reads the answer key from a QR code, detects bubbles and grades printed quiz sheets.</li>
+            <li>Extracted student details with OCR and exported timestamped Excel reports in single and batch modes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+        <div class="r-body">
+          <div class="item-head">
+            <span class="item-title">Facial Attendance System</span>
+            <span class="item-tech">JavaFX, CSS</span>
+            <span class="date">Dec 2025</span>
+          </div>
+          <ul class="bul">
+            <li>Designed the frontend for a face recognition-based attendance system.</li>
+            <li>Built a responsive UI with JavaFX and custom CSS for a smooth user experience.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="sec-bar">EXPERIENCE &amp; INITIATIVES</div>
+    <div class="sec-body">
+
+      <div class="item">
+        <span class="item-ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg></span>
+        <div class="r-body">
+          <div class="item-head">
+            <span class="item-title">Video Editor – Jaydone History (YouTube)</span>
+            <span class="date">2025 – 2026</span>
+          </div>
+          <div class="item-sub">Freelance</div>
+          <ul class="bul">
+            <li>Edited historical content videos for the YouTube channel “Jaydone History”.</li>
+            <li>Used Filmo, CapCut and Audacity for editing, voiceovers and sound design.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div class="r-body">
+          <div class="item-head">
+            <span class="item-title">Project Contributor</span>
+            <span class="date">2025 – 2026</span>
+          </div>
+          <div class="item-sub">Personal Projects</div>
+          <ul class="bul">
+            <li>Worked on freelance projects involving web development and automation; collaborated with clients to deliver within deadlines.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CERTIFICATIONS -->
+    <div class="sec-bar">CERTIFICATIONS</div>
+    <div class="sec-body">
+      <div class="cert-grid">
+        <div class="cert">
+          <span class="cert-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span>
+          <div><b>Deloitte Australia – Cyber Job Simulation</b><span>Deloitte | Forage | Dec 2026</span></div>
+        </div>
+        <div class="cert">
+          <span class="cert-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span>
+          <div><b>British Airways – Engineering Job Simulation</b><span>British Airways | Forage | Nov 2026</span></div>
+        </div>
+        <div class="cert">
+          <span class="cert-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span>
+          <div><b>Mastercard – Cybersecurity Job Simulation</b><span>Mastercard | Forage | Nov 2026</span></div>
+        </div>
+        <div class="cert">
+          <span class="cert-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span>
+          <div><b>Claude Code in Action</b><span>Anthropic | Claude Academy | Nov 2026</span></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
